@@ -30,5 +30,11 @@ An `egor` object is a subclass of `tibble` (`tbl_df`, to be precise) with certai
 
 `egor$.aaties[[1]]$Source` **(required)** column contains the alter identifier (that can be matched against `egor$.alters[[1]]$alterID`) of the tail of the alter-alter relation. 
 
-`egor$.aaties[[1]]$Target` **(required)** column contains the alter identifier (that can be matched against `egor$.alters[[1]]$alterID`) of the head of the alter-alter relation. 
+`egor$.aaties[[1]]$Target` **(required)** column contains the alter identifier (that can be matched against `egor$.alters[[1]]$alterID`) of the head of the alter-alter relation.
+
+## Reserved names
+
+In general, the end-user should not have persistent data columns whose names begin with a dot (`.`). This will help ensure that data columns will not accidentally mask variables when using non-standard evaluation like `subset.egor()` does. When using placeholder or ephemeral variables, the user should also be aware that the following have been reserved for `egor`'s use:
+* Top-level: `.alters`, `.aaties`, `.egoIx`
+* Second-level: `.alters$alterID`, `.alters$.alterIx`, `.aaties$Source`, `.aaties$Target`, `.aaties$.srcIx`, `.aaties$.tgtIx`
 
