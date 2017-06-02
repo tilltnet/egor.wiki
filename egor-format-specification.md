@@ -1,5 +1,23 @@
 The purpose of this page is to have and discuss the current detailed specification for `egor`'s internal representation.
 
+# Table of Contents
+Note that this table does not update automatically. Rather, you need to go to <https://tableofcontents.herokuapp.com/>, paste the contents of the page *after* the table into it, then replace the table with the output. (You might also need to delete the first four spaces on each line.)
+
+- [`egor` format as implemented](#egor-format-as-implemented)
+   - [Base class](#base-class)
+   - [Additional attributes](#additional-attributes)
+   - [Special columns](#special-columns)
+     - [Top-level](#top-level)
+     - [Second-level](#second-level)
+       - [`egor$.alters`](#egoralters)
+       - [`egor$.aaties`](#egoraaties)
+   - [Reserved names](#reserved-names)
+- [Current amendment proposal and plans](#current-amendment-proposal-and-plans)
+   - [1. Replace `.*Ix` with `.*Row`](#1-replace-ix-with-row)
+   - [2. Alter ID column: fixed or variable](#2-alter-id-column-fixed-or-variable)
+   - [3. Standardize all special-purpose names to begin with a dot (`.`)](#3-standardize-all-special-purpose-names-to-begin-with-a-dot)
+   - [4. Other renames (particularly to shorten)](#4-other-renames-particularly-to-shorten)
+
 # `egor` format as implemented
 
 ## Base class
