@@ -38,3 +38,6 @@ In general, the end-user should not have persistent data columns whose names beg
 * Top-level: `.alters`, `.aaties`, `.egoIx`
 * Second-level: `.alters$alterID`, `.alters$.alterIx`, `.aaties$Source`, `.aaties$Target`, `.aaties$.srcIx`, `.aaties$.tgtIx`
 
+# See also
+* Issue #8 about names in general
+* Issue #7 about alter identifiers in particular
