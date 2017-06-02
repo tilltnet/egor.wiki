@@ -38,6 +38,31 @@ In general, the end-user should not have persistent data columns whose names beg
 * Top-level: `.alters`, `.aaties`, `.egoIx`
 * Second-level: `.alters$alterID`, `.alters$.alterIx`, `.aaties$Source`, `.aaties$Target`, `.aaties$.srcIx`, `.aaties$.tgtIx`
 
-# See also
-* Issue <https://github.com/tilltnet/egor/issues/8> about names in general
-* Issue <https://github.com/tilltnet/egor/issues/7> about alter identifiers in particular
+# Current amendment proposal and plans
+## 1. Replace `.*Ix` with `.*Row`
+First mentioned in <https://github.com/tilltnet/egor/issues/2#issuecomment-302954048> and found some approval.
+## 2. Alter ID column: fixed or variable
+Discussion starts in Issue <https://github.com/tilltnet/egor/issues/7>.
+
+Current proposals:
+1. None: Alter ID referenced in `.aaties$Source` and `.aaties$Target` is simply the row number in `.alters`.
+2. Variable: stored in `egor$alter.design$alterIDcol`.
+3. Fixed: given a fixed name (converting as needed for import).
+
+A sub-question is whether or not, if proposals 2 or 3 get adopted, the code should fall back to 1 if the column in question is absent. 
+
+## 3. Standardize all special-purpose names to begin with a dot (`.`) 
+Discussion starts at <https://github.com/tilltnet/egor/issues/8#issuecomment-303165028>.
+Currently, the names that do not obey this convention are as follows:
+* `alterID` → `.alterID`
+* `Source` → `.source`
+* `Target` → `.target`
+Note that these are only the most direct renames.
+## 4. Other renames (particularly to shorten)
+Discussion starts at <https://github.com/tilltnet/egor/issues/8#issuecomment-302953886>.
+Some specific proposals include
+* `.alters` → `.a` or `.alts`
+* `.aaties` → `.aa`
+* `alterID` → `.aID` or `.alt` or `.alterID`
+* `Source` → `.a1` or `.alt1` or `.src` or `.sourceID` or `.srcID`
+* `Target` → `.a2` or `.alt2` or `.tgt` or `.targetID` or `.tgtID`
