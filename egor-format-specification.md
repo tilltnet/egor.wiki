@@ -27,7 +27,7 @@ An `egor` object is a subclass of `tibble` (`tbl_df`, to be precise) with certai
 
 `attr(egor, "ego.design")` **(required)** is a `survey.design` or similar object containing information about how the egos were selected.
 
-`attr(egor, "alter.design")` **(required)** is a `list` containing information about who the data about alters were collected. Currently, this includes:
+`attr(egor, "alter.design")` **(required)** is a `list` containing information about how the data about alters were collected. Currently, this includes:
 * `max` **(required)**: Maximum number of alters an ego was allowed to nominate. Set to `+Inf` if no limit.
 
 ## Special columns 
