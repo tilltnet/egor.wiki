@@ -9,11 +9,10 @@ Note that this table does not update automatically. Rather, you need to go to <h
    - [Special columns](#special-columns)
      - [Top-level](#top-level)
      - [Second-level](#second-level)
-       - [`egor$.alters`](#egoralters)
+       - [`egor$.alts`](#egoralts)
        - [`egor$.aaties`](#egoraaties)
    - [Reserved names](#reserved-names)
 - [Current amendment proposal and plans](#current-amendment-proposal-and-plans)
-   - [1. Replace `.*Ix` with `.*Row`](#1-replace-ix-with-row)
    - [2. Alter ID column: fixed or variable](#2-alter-id-column-fixed-or-variable)
    - [3. Standardize all special-purpose names to begin with a dot (`.`)](#3-standardize-all-special-purpose-names-to-begin-with-a-dot)
    - [4. Other renames (particularly to shorten)](#4-other-renames-particularly-to-shorten)
@@ -34,36 +33,34 @@ An `egor` object is a subclass of `tibble` (`tbl_df`, to be precise) with certai
 
 ### Top-level
 
-`egor$.alters` **(required)** column contains a (possibly 0-row) `tibble` for each row in the `egor` object. These `tibble`s must have identical column number and names, and contain information about nominations.
+`egor$.alts` **(required)** column contains a (possibly 0-row) `tibble` for each row in the `egor` object. These `tibble`s must have identical column number and names, and contain information about nominations.
 
 `egor$.aaties` **(optional)** column contains a (possibly 0-row) `tibble` for each row in the `egor` object. These `tibble`s must have identical column number and names, and contain information about alter-alter nominations.
 
 ### Second-level
 
-#### `egor$.alters`
+#### `egor$.alts`
 
-`egor$.alters[[1]]$alterID` **(optional)** column contains unique identifiers (`numeric` or `character`) of the nominations. This column is **required** if `egor$.aaties` is present.
+`egor$.alts[[1]]$alterID` **(optional)** column contains unique identifiers (`numeric` or `character`) of the nominations. This column is **required** if `egor$.aaties` is present.
 
 #### `egor$.aaties`
 
-`egor$.aaties[[1]]$Source` **(required)** column contains the alter identifier (that can be matched against `egor$.alters[[1]]$alterID`) of the tail of the alter-alter relation. 
+`egor$.aaties[[1]]$Source` **(required)** column contains the alter identifier (that can be matched against `egor$.alts[[1]]$alterID`) of the tail of the alter-alter relation. 
 
-`egor$.aaties[[1]]$Target` **(required)** column contains the alter identifier (that can be matched against `egor$.alters[[1]]$alterID`) of the head of the alter-alter relation.
+`egor$.aaties[[1]]$Target` **(required)** column contains the alter identifier (that can be matched against `egor$.alts[[1]]$alterID`) of the head of the alter-alter relation.
 
 ## Reserved names
 
 In general, the end-user should not have persistent data columns whose names begin with a dot (`.`). This will help ensure that data columns will not accidentally mask variables when using non-standard evaluation like `subset.egor()` does. When using placeholder or ephemeral variables, the user should also be aware that the following have been reserved for `egor`'s use:
-* Top-level: `.alters`, `.aaties`, `.egoIx`
-* Second-level: `.alters$alterID`, `.alters$.alterIx`, `.aaties$Source`, `.aaties$Target`, `.aaties$.srcIx`, `.aaties$.tgtIx`
+* Top-level: `.alts`, `.aaties`, `.egoRow`
+* Second-level: `.alts$alterID`, `.alts$.alterRow`, `.aaties$Source`, `.aaties$Target`, `.aaties$.srcRow`, `.aaties$.tgtRow`
 
 # Current amendment proposal and plans
-## 1. Replace `.*Ix` with `.*Row`
-First mentioned in <https://github.com/tilltnet/egor/issues/2#issuecomment-302954048> and found some approval.
 ## 2. Alter ID column: fixed or variable
 Discussion starts in Issue <https://github.com/tilltnet/egor/issues/7>.
 
 Current proposals:
-1. None: Alter ID referenced in `.aaties$Source` and `.aaties$Target` is simply the row number in `.alters`.
+1. None: Alter ID referenced in `.aaties$Source` and `.aaties$Target` is simply the row number in `.alts`.
 2. Variable: stored in `egor$alter.design$alterIDcol`.
 3. Fixed: given a fixed name (converting as needed for import).
 
@@ -79,7 +76,6 @@ Note that these are only the most direct renames.
 ## 4. Other renames (particularly to shorten)
 Discussion starts at <https://github.com/tilltnet/egor/issues/8#issuecomment-302953886>.
 Some specific proposals include
-* `.alters` → `.a` or `.alts`
 * `.aaties` → `.aa`
 * `alterID` → `.aID` or `.alt` or `.alterID`
 * `Source` → `.a1` or `.alt1` or `.src` or `.sourceID` or `.srcID`
