@@ -64,7 +64,11 @@ Current proposals:
 2. Variable: stored in `egor$alter.design$alterIDcol`.
 3. Fixed: given a fixed name (converting as needed for import).
 
-A sub-question is whether or not, if proposals 2 or 3 get adopted, the code should fall back to 1 if the column in question is absent. 
+A sub-question is whether or not, if proposals 2 or 3 get adopted, the code should fall back to 1 if the column in question is absent.
+
+### Consensus:
+
+Option 3.
 
 ## 3. Standardize all special-purpose names to begin with a dot (`.`) 
 Discussion starts at <https://github.com/tilltnet/egor/issues/8#issuecomment-303165028>.
@@ -73,6 +77,12 @@ Currently, the names that do not obey this convention are as follows:
 * `Source` → `.source`
 * `Target` → `.target`
 Note that these are only the most direct renames.
+### Consensus:
+
+* `alterID` → `.altID`
+* `Source` → `.srtID`
+* `Target` → `.tgtID`
+
 ## 4. Other renames (particularly to shorten)
 Discussion starts at <https://github.com/tilltnet/egor/issues/8#issuecomment-302953886>.
 Some specific proposals include
@@ -80,3 +90,10 @@ Some specific proposals include
 * `alterID` → `.aID` or `.alt` or `.alterID`
 * `Source` → `.a1` or `.alt1` or `.src` or `.sourceID` or `.srcID`
 * `Target` → `.a2` or `.alt2` or `.tgt` or `.targetID` or `.tgtID`
+
+### Consensus:
+
+* `.aaties` as is
+* `alterID` → `.altID`
+* `Source` → `.srcID`
+* `Target` → `.tgtID`
