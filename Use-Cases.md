@@ -1,4 +1,4 @@
-Please add use cases, pseudo code that you feel are necessary.
+Please add use cases, pseudo code and examples that you feel are necessary.
 
 1. **Rename/ recode alt/ aatie variables** (i.e. to make them correspond with ego variables). This can be done the easiest and fastest with a flat/ global data frame. Lists of data frames/ tibbles would make lapply/map like operations necessary, that are less easy for beginners to understand and more cumbersome for everyone.
 
