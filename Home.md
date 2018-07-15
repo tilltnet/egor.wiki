@@ -1,3 +1,5 @@
 Welcome to the egor wiki!
 
-Currently, the only page is the [[egor format specification]], created to facilitate discussion of the `egor` format.
+- [[egor format specification]], created to facilitate discussion of the `egor` format.
+- [[Use Cases]], collection of operations that should be easy to do with the `egor` object.
+  
