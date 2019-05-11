@@ -30,7 +30,7 @@ This table is a `srvyr` object containing information about how the egos were se
 
 #### Special colums
 
-`.egoID` integer: a unique identifier for each ego.
+`.egoID` integer: a unique identifier for each ego. Always the last column.
 
 ### Alter table (`alts`)
 
@@ -38,9 +38,9 @@ This table is a `tibble` containing the alter data, with columns containg alter 
 
 #### Special colums
 
-`.egoID` integer: an identifier of the ego that had nominated that alter. Joins with `egos$.egoID`.
+`.egoID` integer: an identifier of the ego that had nominated that alter. Joins with `egos$.egoID`.  Always the penultimate column.
 
-`.altID` integer: a unique (within a given `.egoID`) identifier for each alter.
+`.altID` integer: a unique (within a given `.egoID`) identifier for each alter.  Always the last column.
 
 ### Alter-alter ties table (`aaties`)
 
@@ -48,9 +48,9 @@ This table is a `tibble` containing the alter data, with columns containg attrib
 
 #### Special colums
 
-`.egoID` integer: an identifier of the ego that had nominated that alter. Joins with `egos$.egoID` and `alts$.egoID`.
+`.egoID` integer: an identifier of the ego that had nominated that alter. Joins with `egos$.egoID` and `alts$.egoID`.  Always the third-to-last column.
 
-`.srcID`, `.tgtID` integer: identifiers of the two alts whose relation is being stored. Joins with `alts$.altID`.
+`.srcID`, `.tgtID` integer: identifiers of the two alts whose relation is being stored. Joins with `alts$.altID`. Always the last column.
 
 ### Alter design (`alt.design`)
 
@@ -63,6 +63,7 @@ Since the special columns are meant to be keys for joining the tables, accessors
 * No two `egos` rows may have the same `.egoID`s: any operations that duplicate ego rows must also create new ego IDs.
 * No two `alts` rows may have the same (`.egoID`,`altID`) combination: any operations that duplicate ego rows must also create new ego IDs and copy their alters.
 * No two `aaties` rows may have the same (`.egoID`,`srcID`,`.tgtID`) combination: any operations that duplicate ego or alter rows must also create new ego IDs and copy their alters.
+* Special columns must always be the last columns in their respective `tibble`. Transformation and subsetting methods must resist attempts to remove or reorder them.
 
 ## Reserved column names
 
